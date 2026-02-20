@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* Estilos focados na estética Dark & Gold da Flor de Lírio */
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #050d0a; /* Fundo principal escuro */
+            font-family: 'Georgia', serif; 
+        }
+        .wrapper { 
+            width: 100%; 
+            background-color: #050d0a; 
+            padding: 40px 0; 
+        }
+        .card { 
+            max-width: 500px; 
+            margin: 0 auto; 
+            background: #0a1f18; /* Tom esmeralda escuro do seu CSS */
+            border: 1px solid rgba(212, 175, 55, 0.3); 
+            border-radius: 15px; 
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(46, 93, 75, 0.4);
+        }
+        .header { 
+            background-color: #050d0a; 
+            padding: 40px 20px; 
+            text-align: center; 
+            border-bottom: 2px solid #D4AF37; 
+        }
+        .header h1 { 
+            margin: 0; 
+            font-size: 26px; 
+            color: #D4AF37; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            font-weight: normal;
+        }
+        .content { 
+            padding: 40px 30px; 
+            color: #e0e0e0; 
+            text-align: center;
+        }
+        .greeting { 
+            font-size: 20px; 
+            color: #D4AF37; 
+            margin-bottom: 20px; 
+        }
+        .details-box { 
+            background: rgba(255, 255, 255, 0.03); 
+            border-left: 4px solid #D4AF37; 
+            padding: 20px; 
+            margin: 25px 0; 
+            text-align: left;
+        }
+        .detail-row { 
+            margin-bottom: 10px; 
+            font-size: 15px; 
+            color: #bbb; 
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding-bottom: 5px;
+        }
+        .detail-row strong { 
+            color: #D4AF37; 
+            text-transform: uppercase; 
+            font-size: 11px; 
+            letter-spacing: 1px;
+        }
+        .btn { 
+            display: inline-block; 
+            padding: 15px 30px; 
+            background-color: #D4AF37; 
+            color: #050d0a !important; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+        .footer { 
+            padding: 25px; 
+            text-align: center; 
+            font-size: 10px; 
+            color: #666; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="card">
+            <div class="header">
+                <h1>Flor de Lírio</h1>
+                <p style="color: #D4AF37; font-size: 10px; margin-top: 10px; letter-spacing: 2px;">ESTÉTICA AVANZADA</p>
+            </div>
+            
+            <div class="content">
+                <div class="greeting">¡Hola, {{ nombre }}!</div>
+                <p>Tu cita ha sido confirmada con éxito. Hemos reservado un espacio de lujo para ti.</p>
+                
+                <div class="details-box">
+                    <div class="detail-row"><strong>📅 FECHA:</strong> {{ fecha }}</div>
+                    <div class="detail-row"><strong>⏰ HORA:</strong> {{ hora }}</div>
+                    <div class="detail-row"><strong>✨ SERVICIO:</strong> {{ servicio }}</div>
+                </div>
+
+                <p style="font-style: italic; color: #D4AF37; font-size: 14px;">"Tu belleza merece el brillo del oro."</p>
+                
+                <a href="#" class="btn">Confirmar Asistencia</a>
+            </div>
+
+            <div class="footer">
+                FLOR DE LÍRIO &copy; 2026<es>
+                C. Conrado del Campo, 5 • Ciudad Lineal , Madrid , españa<es>
+                <span style="display:block; margin-top:10px;">Avisar cancelaciones con 24h de antelación</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

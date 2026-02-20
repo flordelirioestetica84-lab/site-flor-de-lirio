@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body class="edit-page">
+
+<div class="container-edit">
+    <h1>Editar Cita</h1>
+
+    <form method="POST" class="glass-form">
+        <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" name="name" value="{{ appt.name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Teléfono</label>
+            <input type="text" name="phone" value="{{ appt.phone }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ appt.email }}" required>
+        </div>
+
+        <div class="grid-inputs">
+            <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" name="date" value="{{ appt.date }}" required>
+            </div>
+            <div class="form-group">
+                <label>Hora</label>
+                <input type="time" name="time" value="{{ appt.time }}" required>
+            </div>
+        </div>
+
+        <div class="grid-inputs">
+            <div class="form-group">
+                <label>Servicio</label>
+                <input type="text" name="service" value="{{ appt.service }}" required>
+            </div>
+            <div class="form-group">
+                <label>Precio (€)</label>
+                <input type="number" step="0.01" name="price" value="{{ appt.price }}">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Guardar cambios</button>
+            <a href="/admin/panel" class="back-link">Volver al panel</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
