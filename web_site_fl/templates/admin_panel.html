@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<div class="top">
+    <h1>Panel de Citas</h1>
+    <a href="/logout" class="logout">Cerrar sesión</a>
+</div>
+
+<div class="filters">
+    <a href="/admin/panel?filter=all">Todas</a>
+    <a href="/admin/panel?filter=today">Hoy</a>
+    <a href="/admin/panel?filter=month">Este mes</a>
+</div>
+
+<!-- NOVO LAYOUT LADO A LADO -->
+<div class="panel-flex">
+
+    <!-- RESUMEN -->
+    <div class="panel-resumen">
+        <h2>Resumen</h2>
+        <p>Total citas: <b>{{ total_appointments }}</b></p>
+        <p>Ingresos totales: <b>{{ total_revenue }} €</b></p>
+    </div>
+
+    <!-- LISTA DE CITAS -->
+    <div class="panel-lista">
+        <h2>Lista de Citas</h2>
+
+        <table>
+            <tr>
+                <th>Cliente</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Servicio</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+            </tr>
+
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.name }}</td>
+                <td>{{ a.phone }}</td>
+                <td>{{ a.email }}</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.time }}</td>
+                <td>{{ a.service }}</td>
+                <td>{{ a.price or "-" }}</td>
+                <td>
+                    <a href="/admin/edit/{{ a.id }}" class="button edit">Editar</a>
+                    <a href="/admin/delete/{{ a.id }}" class="button delete" onclick="return confirm('¿Eliminar cita?')">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

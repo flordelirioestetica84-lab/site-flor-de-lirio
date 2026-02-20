@@ -1,0 +1,187 @@
+/* --- 1. CONFIGURAÇÕES DE LUXO --- */
+:root {
+    --bg-deep: #050d0a; /* Verde esmeralda quase preto */
+    --accent-gold: #D4AF37;
+    --border-gold: rgba(212, 175, 55, 0.3);
+    --card-glow: rgba(46, 93, 75, 0.2);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: #e0e0e0;
+    background: radial-gradient(circle at center, #0a1f18 0%, #050d0a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* --- 2. CABEÇALHO ORGANIZADO (Horizontal) --- */
+.top {
+    width: 95%;
+    max-width: 1200px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-gold);
+    border-radius: 15px;
+    box-shadow: 0 0 20px var(--card-glow);
+}
+
+.top h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+/* --- 3. FILTROS E BOTÕES PADRONIZADOS --- */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.filters a, 
+.logout, 
+td a,
+.voltar-link {
+    text-decoration: none;
+    color: #888 !important;
+    border: 1px solid #333 !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.4s;
+    display: inline-block;
+}
+
+.filters a:hover, 
+.logout:hover, 
+td a:hover,
+.voltar-link:hover {
+    color: var(--accent-gold) !important;
+    border-color: var(--accent-gold) !important;
+    box-shadow: 0 0 10px var(--accent-gold);
+    background: transparent;
+}
+
+td a {
+    padding: 5px 10px; 
+    margin: 2px;
+}
+
+/* --- 4. CENTRALIZAÇÃO (LOGIN E EDIÇÃO) --- */
+.login-body, .container-edit {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Centraliza verticalmente na tela */
+    padding: 20px;
+}
+
+.glass-login-container, .glass-form {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border-gold);
+    border-left: 4px solid var(--accent-gold);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    width: 100%;
+    max-width: 450px; /* Largura ideal para formulários */
+}
+
+/* --- 5. PAINEL DE LISTAGEM --- */
+.panel-flex {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.panel-resumen, .panel-lista {
+    background: rgba(255, 255, 255, 0.01);
+    border-left: 4px solid var(--accent-gold);
+    border-top: 1px solid var(--border-gold);
+    border-right: 1px solid var(--border-gold);
+    border-bottom: 1px solid var(--border-gold);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.panel-resumen { flex: 1; min-width: 250px; }
+.panel-lista { flex: 3; min-width: 600px; }
+
+/* --- 6. TABELAS --- */
+table { width: 100%; border-collapse: collapse; }
+th { color: var(--accent-gold); text-transform: uppercase; font-size: 0.7rem; padding: 15px; border-bottom: 1px solid #222; }
+td { padding: 15px; font-size: 0.85rem; border-bottom: 1px solid #111; color: #bbb; }
+tr:hover { background: rgba(212, 175, 55, 0.05); }
+
+/* --- 7. INPUTS E CAMPOS DE FORMULÁRIO --- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+label {
+    color: var(--accent-gold);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+input {
+    background: #000 !important;
+    border: 1px solid #333 !important;
+    color: white !important;
+    padding: 12px;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box; /* Garante que o padding não quebre a largura */
+}
+
+input:focus {
+    border-color: var(--accent-gold) !important;
+    outline: none;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+}
+
+.btn-login-gold, .btn-save {
+    background: var(--accent-gold);
+    color: black;
+    border: none;
+    padding: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-login-gold:hover, .btn-save:hover {
+    background: #b8962e;
+    transform: translateY(-2px);
+}
+
+.voltar-link {
+    margin-top: 20px;
+    background: transparent !important;
+}

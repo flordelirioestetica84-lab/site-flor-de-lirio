@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flor de Lirio - Belleza y Bienestar</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_green.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Flor de Lirio</div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#reserva">Reserva</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Descubre tu Belleza Natural</h1>
+            <p>Relájate, renuévate y resplandece con nuestros servicios exclusivos.</p>
+            <a href="#reserva" class="cta-button">Reservar Cita</a>
+        </div>
+    </header>
+
+    <section id="servicios" class="section">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-spa"></i>
+                <h3>Masajes</h3>
+                <p>Relajantes y terapéuticos para disolver el estrés.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-cut"></i>
+                <h3>Peluquería</h3>
+                <p>Corte, tinte, alisados y tratamientos capilares.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-leaf"></i>
+                <h3>Depilación</h3>
+                <p>Cera y máquina para una piel suave y duradera.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="precios" class="section bg-light">
+        <h2 class="section-title">Lista de Precios</h2>
+        <div class="pricing-container">
+            <div class="price-item">
+                <span class="service-name">Masaje (1 hora)</span>
+                <span class="price">50€</span>
+            </div>
+            <div class="price-item">
+                <span class="service-name">Masaje (30 min)</span>
+                <span class="price">30€</span>
+            </div>
+            <div class="price-item">
+                <span class="service-name">Depilación Cera</span>
+                <span class="price">70€</span>
+            </div>
+            <div class="price-item">
+                <span class="service-name">Depilación Máquina</span>
+                <span class="price">50€</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="reserva" class="section">
+        <h2 class="section-title">Reserva tu Cita</h2>
+        <div class="booking-container">
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="name">Nombre Completo</label>
+                    <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Teléfono</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+34 ...">
+                </div>
+                <div class="form-group">
+                    <label for="service">Servicio</label>
+                    <select id="service" name="service">
+                        <option value="Masaje 1h">Masaje (1 hora) - 50€</option>
+                        <option value="Masaje 30m">Masaje (30 min) - 30€</option>
+                        <option value="Depilacion Cera">Depilación Cera - 70€</option>
+                        <option value="Depilacion Maquina">Depilación Máquina - 50€</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Fecha</label>
+                    <input type="text" id="date" name="date" required placeholder="Selecciona una fecha">
+                </div>
+                <div class="form-group">
+                    <label for="time">Hora</label>
+                    <select id="time" name="time" required disabled>
+                        <option value="">Selecciona fecha primero</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Confirmar Reserva</button>
+            </form>
+            <div id="booking-message" class="hidden"></div>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="section bg-dark">
+        <h2 class="section-title">Ubicación</h2>
+        <p class="address">C. Conrado del Campo, 5, Ciudad Lineal, 28027 Madrid</p>
+        
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3036.804362143714!2d-3.6441778!3d40.4353457!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422eb2a8a80303%3A0xc273692a844250cd!2sC.%20Conrado%20del%20Campo%2C%205%2C%2028027%20Madrid!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Flor de Lirio. Todos los derechos reservados.</p>
+        </footer>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
