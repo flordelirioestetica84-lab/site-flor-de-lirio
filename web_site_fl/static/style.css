@@ -136,7 +136,7 @@ body {
     margin: 15px auto 0;
 }
 
-/* --- Serviços (Cards) --- */
+/* --- Serviços (Cards Informativos) --- */
 .services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -149,7 +149,7 @@ body {
     -webkit-backdrop-filter: blur(15px);
     border: 1px solid var(--glass-border);
     padding: 4rem 2rem;
-    border-radius: 40px; /* Bordas arredondadas da sua referência */
+    border-radius: 40px;
     transition: var(--transition);
 }
 
@@ -190,34 +190,124 @@ body {
     font-size: 1.2rem;
 }
 
-/* --- Container de Reserva (Glassmorphism) --- */
+/* --- Container de Reserva (Design Atualizado e Moderno) --- */
 .booking-container {
     max-width: 650px;
     margin: 0 auto;
-    background: var(--primary-green); /* Fundo sólido para contraste no formulário */
+    background: var(--primary-green);
     color: white;
-    padding: 4rem;
-    border-radius: 50px;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    padding: 4rem 3rem;
+    border-radius: 30px; /* Borda levemente ajustada */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.form-instruction {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+}
+
+/* Espaçamento entre os grupos do formulário */
+.form-group {
+    margin-bottom: 24px;
 }
 
 .booking-container label {
     display: block;
     color: var(--accent-gold);
     text-align: left;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
+/* Grid de Ícones Interativos */
+.service-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.icon-card input[type="radio"] {
+    display: none; /* Esconde o círculo do rádio */
+}
+
+.icon-card .card-content {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 20px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.icon-card .card-content:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.icon-card .card-content i {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.icon-card .card-content span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+/* Feedback Visual ao selecionar o Serviço */
+.icon-card input[type="radio"]:checked + .card-content {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: var(--accent-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.icon-card input[type="radio"]:checked + .card-content i,
+.icon-card input[type="radio"]:checked + .card-content span {
+    color: var(--primary-green);
+}
+
+/* --- MELHORIA: Campos de Texto e Selects --- */
 .booking-container input, 
 .booking-container select {
     width: 100%;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 15px;
+    padding: 16px;
+    /* Fundo um pouco mais claro para melhor contraste contra o verde escuro */
+    background: rgba(255, 255, 255, 0.15); 
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
     color: white;
-    margin-bottom: 20px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Garante que o padding não quebre a largura */
+}
+
+/* Placeholder mais visível */
+.booking-container input::placeholder { 
+    color: rgba(255, 255, 255, 0.6); 
+}
+
+/* --- MELHORIA: Efeito iluminado ao clicar no campo (Focus) --- */
+.booking-container input:focus, 
+.booking-container select:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2); /* Halo dourado */
 }
 
 .submit-btn {
@@ -226,19 +316,36 @@ body {
     background: var(--accent-gold);
     color: var(--primary-green);
     border: none;
-    border-radius: 50px;
+    border-radius: 12px;
     font-weight: 700;
+    font-size: 1.1rem;
     cursor: pointer;
     text-transform: uppercase;
+    letter-spacing: 1px;
     transition: var(--transition);
+    margin-top: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
 }
 
 .submit-btn:hover {
     background: white;
-    transform: scale(1.03);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
 }
 
-/* --- Ubicação e Footer --- */
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.form-footer-note {
+    font-size: 0.85rem;
+    margin-top: 20px;
+    opacity: 0.8;
+    font-style: italic;
+    text-align: center;
+}
+
+/* --- Ubicación e Footer --- */
 .bg-dark {
     background: var(--primary-green);
     color: white;
@@ -246,16 +353,11 @@ body {
     padding-bottom: 2rem;
 }
 
-.map-placeholder {
-    height: 400px;
-    background: rgba(255,255,255,0.1);
+.map-container {
     border-radius: 30px;
+    overflow: hidden;
     margin: 3rem 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border: 1px dashed var(--accent-gold);
+    border: 1px solid var(--accent-gold);
 }
 
 footer {
@@ -265,28 +367,224 @@ footer {
     opacity: 0.7;
 }
 
+/* --- Hamburguer --- */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.2rem 0.5rem;
+}
+
 /* --- Responsividade --- */
 @media (max-width: 768px) {
     .hero-content h1 { font-size: 2.5rem; }
     .section { padding: 4rem 5%; }
-    .nav-links { display: none; } /* Pode ser substituído por um menu hambúrguer futuramente */
+    .hamburger { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(46, 93, 75, 0.97);
+        padding: 1rem 8%;
+        gap: 0;
+        border-top: 1px solid var(--accent-gold);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .nav-links li:last-child { border-bottom: none; }
+    .service-icon-grid { grid-template-columns: 1fr; }
+    .booking-container { padding: 3rem 2rem; }
 }
 
-/* Correção para o fundo branco nas opções do seletor */
+/* Fix para select */
 select option {
-    background-color: var(--primary-green); /* Fundo verde escuro para combinar com o tema */
-    color: white; /* Letras brancas para leitura perfeita */
-    padding: 10px;
+    background-color: var(--primary-green);
+    color: white;
 }
 
-/* Garante que o seletor em si tenha um visual limpo */
-select {
-    appearance: none; /* Remove o estilo padrão do sistema */
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 15px center;
-    background-size: 15px;
-    padding-right: 40px !important; /* Espaço para o novo ícone dourado */
+/* --- Mensagens de Feedback do Formulário --- */
+.hidden {
+    display: none;
+}
+
+#booking-message {
+    display: none;
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.message-success {
+    display: block;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid #6fcf97;
+    color: #6fcf97;
+}
+
+.message-error {
+    display: block;
+    background: rgba(255, 80, 80, 0.15);
+    border: 2px solid #eb5757;
+    color: #ffaaaa;
+}
+
+/* --- Animações de Scroll --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Atraso escalonado para cards em grade */
+.services-grid .reveal:nth-child(1),
+.testimonials-grid .reveal:nth-child(1) { transition-delay: 0s; }
+.services-grid .reveal:nth-child(2),
+.testimonials-grid .reveal:nth-child(2) { transition-delay: 0.15s; }
+.services-grid .reveal:nth-child(3),
+.testimonials-grid .reveal:nth-child(3) { transition-delay: 0.3s; }
+
+/* --- Seção Depoimentos --- */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin-top: 1rem;
+}
+
+.testimonial-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 30px rgba(46, 93, 75, 0.08);
+    text-align: left;
+    border-top: 4px solid var(--accent-gold);
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(46, 93, 75, 0.15);
+}
+
+.stars {
+    color: var(--accent-gold);
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.testimonial-text {
+    color: #555;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-green), var(--sage-green));
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.testimonial-author strong {
+    display: block;
+    color: var(--primary-green);
+    font-size: 0.95rem;
+}
+
+.testimonial-author span {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* --- Rodapé melhorado --- */
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.footer-social a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+}
+
+.footer-social a:hover { color: var(--accent-gold); }
+
+.footer-social i { font-size: 1.2rem; }
+
+/* --- Botão Flutuante WhatsApp --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+    z-index: 999;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: whatsapp-pulse 2.5s infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 28px rgba(37, 211, 102, 0.65);
+    animation: none;
+}
+
+@keyframes whatsapp-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@media (max-width: 768px) {
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-social { gap: 1.2rem; }
+    .whatsapp-float { bottom: 1.5rem; right: 1.5rem; width: 54px; height: 54px; font-size: 1.6rem; }
 }

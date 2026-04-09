@@ -1,5 +1,23 @@
 document.addEventListener('DOMContentLoaded', function () {
 
+    // --- Menu Hamburguer (Mobile) ---
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function () {
+            navLinks.classList.toggle('open');
+        });
+
+        // Fechar menu ao clicar em um link
+        navLinks.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                navLinks.classList.remove('open');
+            });
+        });
+    }
+
+
     // --- Configuración de Flatpickr (Calendario) ---
     const dateInput = document.getElementById('date');
     const timeSelect = document.getElementById('time');
@@ -124,4 +142,18 @@ document.addEventListener('DOMContentLoaded', function () {
             bookingMessage.style.display = 'none';
         }, 5000);
     }
+
+    // --- Animações de Scroll (Reveal) ---
+    const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+        revealObserver.observe(el);
+    });
 });

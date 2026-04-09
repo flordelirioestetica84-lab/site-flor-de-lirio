@@ -1,0 +1,12 @@
+# Variáveis de ambiente — NUNCA commitar
+.env
+
+# Banco de dados local
+*.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/

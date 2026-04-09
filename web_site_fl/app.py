@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "chave-super-secreta-para-sessoes"
+app.secret_key = os.getenv("SECRET_KEY", "chave-super-secreta-para-sessoes")
 
 # Configurações do banco
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///appointments.db'
@@ -21,6 +21,10 @@ db = SQLAlchemy(app)
 MAIL_USERNAME = os.getenv("MAIL_USERNAME")
 MAIL_PASSWORD = os.getenv("MAIL_PASSWORD")
 MAIL_RECEIVER = os.getenv("MAIL_RECEIVER")
+
+# Credenciais admin
+ADMIN_USER = os.getenv("ADMIN_USER")
+ADMIN_PASS = os.getenv("ADMIN_PASS")
 
 # ---------------- FUNÇÃO DE ENVIO DE EMAIL (ATUALIZADA) ---------------- #
 
@@ -74,9 +78,6 @@ class Appointment(db.Model):
         }
 
 # ---------------- LOGIN ADMIN ---------------- #
-
-ADMIN_USER = "lamejordetodas"
-ADMIN_PASS = "670717944cleofas1"
 
 def login_required(f):
     def wrapper(*args, **kwargs):
@@ -167,6 +168,8 @@ def admin_delete(id):
 @login_required
 def admin_edit(id):
     appt = Appointment.query.get(id)
+    if not appt:
+        return redirect(url_for("admin_panel"))
 
     if request.method == "POST":
         appt.name = request.form["name"]
@@ -266,4 +269,4 @@ def book_appointment():
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-    app.run(debug=True)
+    app.run(debug=os.getenv("DEBUG", "False") == "True")
